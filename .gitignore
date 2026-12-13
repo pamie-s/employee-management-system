@@ -1,0 +1,32 @@
+
+# Node.js dependencies
+**/node_modules/
+
+# Angular build output and cache
+**/dist/
+**/.angular/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio user-specific files
+.vs/
+**/*.csproj.user
+**/*.suo
+
+# IDE settings
+.idea/
+
+# Environment and secret files
+**/.env
+**/.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

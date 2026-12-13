@@ -1,0 +1,112 @@
+<div class="employee-page">
+  <h1>Employee Management</h1>
+  <p>Manage your employee records.</p>
+  <button type="button" class="btn btn-primary" (click)="addEmployee()">
+    <span class="btn-icon">+</span>
+    Add Employee
+  </button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Department</th>
+        <th>Position</th>
+        <th>Date Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @if (isLoading()) {
+        <tr>
+          <td colspan="9">Loading Employees...</td>
+        </tr>
+      } @else if (errorMessage()) {
+        <tr>
+          <td colspan="9">
+            {{ errorMessage() }}
+            <button type="button" class="btn-retry" (click)="loadEmployees()">
+              <span class="retry-icon">↻</span>
+              Retry
+            </button>
+          </td>
+        </tr>
+      } @else {
+        @for (employee of employees(); track employee.employeeId) {
+          <tr>
+            <td>{{ employee.employeeId }}</td>
+            <td>{{ employee.firstName }}</td>
+            <td>{{ employee.lastName }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.phoneNumber }}</td>
+            <td>{{ employee.departmentName }}</td>
+            <td>{{ employee.position }}</td>
+            <td>{{ employee.dateJoined | date: 'dd MMM yyyy' }}</td>
+            <td>
+              <div class="action-buttons">
+                <button
+                  type="button"
+                  class="btn btn-edit"
+                  (click)="editEmployee(employee.employeeId)"
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="btn btn-delete"
+                  (click)="openDeleteModal(employee.employeeId)"
+                >
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="9">No employees found.</td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  @if (showDeleteModal()) {
+    <div class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-icon">
+          <span>!</span>
+        </div>
+
+        <h2>Delete Employee?</h2>
+
+        <p>Are you sure you want to delete this employee? This action cannot be undone.</p>
+
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn-cancel"
+            [disabled]="isDeleting()"
+            (click)="closeDeleteModal()"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="button"
+            class="btn-confirm-delete"
+            [disabled]="isDeleting()"
+            (click)="confirmDelete()"
+          >
+            {{ isDeleting() ? 'Deleting...' : 'Delete' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
